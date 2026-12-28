@@ -46,3 +46,18 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Windows OS metadata
+Thumbs.db
+Desktop.ini
+
+# Local SQLite databases & backups
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Android signing secrets
+/android/key.properties
+*.jks
+*.keystore

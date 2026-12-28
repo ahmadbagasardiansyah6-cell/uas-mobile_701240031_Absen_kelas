@@ -64,7 +64,7 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
     );
 
     if (result == null || !mounted) return;
-    final provider = context.read<AbsensiProvider>();
+    final provider = context.read<AbsensiProvider>(); 
     final ok = await provider.updateKeterangan(
       nim: item.nim,
       keterangan: result,

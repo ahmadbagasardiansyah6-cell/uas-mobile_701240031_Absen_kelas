@@ -8,7 +8,7 @@ import '../models/pertemuan_model.dart';
 
 class KelasProvider extends ChangeNotifier {
   KelasProvider({DatabaseHelper? dbHelper})
-      : _dbHelper = dbHelper ?? DatabaseHelper.instance;
+    : _dbHelper = dbHelper ?? DatabaseHelper.instance;
 
   final DatabaseHelper _dbHelper;
 
@@ -185,10 +185,7 @@ class KelasProvider extends ChangeNotifier {
   }
 
   /// Mengembalikan `null` jika berhasil, atau pesan error jika gagal.
-  Future<String?> updateMahasiswa(
-    Mahasiswa mahasiswa, {
-    String? oldNim,
-  }) async {
+  Future<String?> updateMahasiswa(Mahasiswa mahasiswa, {String? oldNim}) async {
     try {
       await _dbHelper.updateMahasiswa(mahasiswa, oldNim: oldNim);
       await loadMahasiswa(mahasiswa.idMatkul);

@@ -18,18 +18,10 @@ class Mahasiswa {
   }
 
   Map<String, dynamic> toMap() {
-    return {
-      'nim': nim,
-      'id_matkul': idMatkul,
-      'nama_lengkap': namaLengkap,
-    };
+    return {'nim': nim, 'id_matkul': idMatkul, 'nama_lengkap': namaLengkap};
   }
 
-  Mahasiswa copyWith({
-    String? nim,
-    int? idMatkul,
-    String? namaLengkap,
-  }) {
+  Mahasiswa copyWith({String? nim, int? idMatkul, String? namaLengkap}) {
     return Mahasiswa(
       nim: nim ?? this.nim,
       idMatkul: idMatkul ?? this.idMatkul,

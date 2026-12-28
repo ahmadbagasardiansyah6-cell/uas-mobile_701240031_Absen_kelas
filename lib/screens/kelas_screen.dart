@@ -94,10 +94,7 @@ class _KelasScreenState extends State<KelasScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Absen Kelas'),
-        centerTitle: false,
-      ),
+      appBar: AppBar(title: const Text('Absen Kelas'), centerTitle: false),
       body: Consumer<KelasProvider>(
         builder: (context, provider, _) {
           if (provider.isLoadingKelas && provider.kelasList.isEmpty) {
@@ -121,8 +118,7 @@ class _KelasScreenState extends State<KelasScreen> {
             return EmptyStateWidget(
               icon: Icons.class_outlined,
               title: 'Belum Ada Kelas',
-              description:
-                  'Tambahkan mata kuliah pertama Anda untuk mulai mencatat absensi mahasiswa secara offline.',
+              description: 'Tambahkan mata kuliah pertama Anda untuk mulai mencatat absensi mahasiswa secara offline.',
               action: FilledButton.icon(
                 onPressed: () => _showKelasBottomSheet(),
                 icon: const Icon(Icons.add),
@@ -272,10 +268,7 @@ class _KelasScreenState extends State<KelasScreen> {
 }
 
 class _MetaInfo extends StatelessWidget {
-  const _MetaInfo({
-    required this.icon,
-    required this.label,
-  });
+  const _MetaInfo({required this.icon, required this.label});
 
   final IconData icon;
   final String label;
@@ -290,10 +283,8 @@ class _MetaInfo extends StatelessWidget {
         const SizedBox(width: 6),
         Text(
           label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: color,
-                fontWeight: FontWeight.w500,
-              ),
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: color, fontWeight: FontWeight.w500),
         ),
       ],
     );
@@ -323,15 +314,18 @@ class _KelasFormSheetState extends State<_KelasFormSheet> {
   @override
   void initState() {
     super.initState();
-    _kodeController =
-        TextEditingController(text: widget.existing?.kodeKelas ?? '');
-    _namaController =
-        TextEditingController(text: widget.existing?.namaMatkul ?? '');
+    _kodeController = TextEditingController(
+      text: widget.existing?.kodeKelas ?? '',
+    );
+    _namaController = TextEditingController(
+      text: widget.existing?.namaMatkul ?? '',
+    );
     _sksController = TextEditingController(
       text: widget.existing != null ? widget.existing!.sks.toString() : '',
     );
-    _semesterController =
-        TextEditingController(text: widget.existing?.semester ?? '');
+    _semesterController = TextEditingController(
+      text: widget.existing?.semester ?? '',
+    );
   }
 
   @override

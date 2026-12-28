@@ -11,10 +11,7 @@ import '../utils/csv_helper.dart';
 import 'absensi_screen.dart';
 
 class DetailKelasScreen extends StatefulWidget {
-  const DetailKelasScreen({
-    super.key,
-    required this.mataKuliah,
-  });
+  const DetailKelasScreen({super.key, required this.mataKuliah});
 
   final MataKuliah mataKuliah;
 
@@ -45,10 +42,8 @@ class _DetailKelasScreenState extends State<DetailKelasScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (_) => _MahasiswaFormSheet(
-        idMatkul: idMatkul,
-        existing: existing,
-      ),
+      builder: (_) =>
+          _MahasiswaFormSheet(idMatkul: idMatkul, existing: existing),
     );
 
     if (saved == true && mounted) {
@@ -83,16 +78,18 @@ class _DetailKelasScreenState extends State<DetailKelasScreen> {
         return;
       }
 
-      final inserted = await context
-          .read<KelasProvider>()
-          .importMahasiswaBatch(idMatkul, result.mahasiswa);
+      final inserted = await context.read<KelasProvider>().importMahasiswaBatch(
+        idMatkul,
+        result.mahasiswa,
+      );
 
       if (!mounted) return;
 
       final duplicates = result.mahasiswa.length - inserted;
       final extraInfo = <String>[];
       if (duplicates > 0) extraInfo.add('$duplicates duplikat');
-      if (result.skippedRows > 0) extraInfo.add('${result.skippedRows} dilewati');
+      if (result.skippedRows > 0)
+        extraInfo.add('${result.skippedRows} dilewati');
 
       final suffix = extraInfo.isEmpty ? '' : ' (${extraInfo.join(', ')})';
       ScaffoldMessenger.of(context).showSnackBar(
@@ -102,9 +99,8 @@ class _DetailKelasScreenState extends State<DetailKelasScreen> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal membaca file CSV: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Gagal membaca file CSV: $e')));
     }
   }
 
@@ -136,9 +132,9 @@ class _DetailKelasScreenState extends State<DetailKelasScreen> {
 
     if (confirmed == true && mounted) {
       final ok = await context.read<KelasProvider>().deleteMahasiswa(
-            nim: mahasiswa.nim,
-            idMatkul: mahasiswa.idMatkul,
-          );
+        nim: mahasiswa.nim,
+        idMatkul: mahasiswa.idMatkul,
+      );
       if (mounted && ok) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('${mahasiswa.namaLengkap} dihapus.')),
@@ -155,9 +151,9 @@ class _DetailKelasScreenState extends State<DetailKelasScreen> {
     final nextKe = provider.pertemuanList.isEmpty
         ? 1
         : (provider.pertemuanList
-                .map((p) => p.pertemuanKe)
-                .reduce((a, b) => a > b ? a : b) +
-            1);
+                  .map((p) => p.pertemuanKe)
+                  .reduce((a, b) => a > b ? a : b) +
+              1);
 
     final created = await showModalBottomSheet<Pertemuan>(
       context: context,
@@ -166,10 +162,8 @@ class _DetailKelasScreenState extends State<DetailKelasScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (_) => _PertemuanFormSheet(
-        idMatkul: idMatkul,
-        nextPertemuanKe: nextKe,
-      ),
+      builder: (_) =>
+          _PertemuanFormSheet(idMatkul: idMatkul, nextPertemuanKe: nextKe),
     );
 
     if (created != null && mounted) {
@@ -181,10 +175,8 @@ class _DetailKelasScreenState extends State<DetailKelasScreen> {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => AbsensiScreen(
-          mataKuliah: widget.mataKuliah,
-          pertemuan: pertemuan,
-        ),
+        builder: (_) =>
+            AbsensiScreen(mataKuliah: widget.mataKuliah, pertemuan: pertemuan),
       ),
     );
     final idMatkul = widget.mataKuliah.idMatkul;
@@ -223,9 +215,9 @@ class _DetailKelasScreenState extends State<DetailKelasScreen> {
 
     if (confirmed == true && mounted) {
       final ok = await context.read<KelasProvider>().deletePertemuan(
-            idPertemuan,
-            pertemuan.idMatkul,
-          );
+        idPertemuan,
+        pertemuan.idMatkul,
+      );
       if (mounted && ok) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -247,28 +239,19 @@ class _DetailKelasScreenState extends State<DetailKelasScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                kelas.namaMatkul,
-                overflow: TextOverflow.ellipsis,
-              ),
+              Text(kelas.namaMatkul, overflow: TextOverflow.ellipsis),
               Text(
                 '${kelas.kodeKelas} • ${kelas.sks} SKS • Smt ${kelas.semester}',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
           bottom: const TabBar(
             tabs: [
-              Tab(
-                icon: Icon(Icons.people_outline),
-                text: 'Mahasiswa',
-              ),
-              Tab(
-                icon: Icon(Icons.event_note_outlined),
-                text: 'Pertemuan',
-              ),
+              Tab(icon: Icon(Icons.people_outline), text: 'Mahasiswa'),
+              Tab(icon: Icon(Icons.event_note_outlined), text: 'Pertemuan'),
             ],
           ),
         ),
@@ -358,8 +341,7 @@ class _MahasiswaTab extends StatelessWidget {
               ? EmptyStateWidget(
                   icon: Icons.groups_outlined,
                   title: 'Belum Ada Mahasiswa',
-                  description:
-                      'Tambahkan mahasiswa secara manual atau impor file CSV dengan format:\nNIM,Nama Lengkap',
+                  description: 'Tambahkan mahasiswa secara manual atau impor file CSV dengan format:\nNIM,Nama Lengkap',
                   action: Wrap(
                     alignment: WrapAlignment.center,
                     spacing: 12,
@@ -390,8 +372,9 @@ class _MahasiswaTab extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color:
-                              colorScheme.outlineVariant.withValues(alpha: 0.6),
+                          color: colorScheme.outlineVariant.withValues(
+                            alpha: 0.6,
+                          ),
                         ),
                       ),
                       child: ListTile(
@@ -490,8 +473,7 @@ class _PertemuanTab extends StatelessWidget {
               ? EmptyStateWidget(
                   icon: Icons.event_available_outlined,
                   title: 'Belum Ada Sesi Pertemuan',
-                  description:
-                      'Buat sesi pertemuan baru untuk mulai mencatat kehadiran mahasiswa dengan status default Hadir (H).',
+                  description: 'Buat sesi pertemuan baru untuk mulai mencatat kehadiran mahasiswa dengan status default Hadir (H).',
                   action: FilledButton.icon(
                     onPressed: onAddPertemuan,
                     icon: const Icon(Icons.add),
@@ -511,8 +493,9 @@ class _PertemuanTab extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color:
-                              colorScheme.outlineVariant.withValues(alpha: 0.6),
+                          color: colorScheme.outlineVariant.withValues(
+                            alpha: 0.6,
+                          ),
                         ),
                       ),
                       child: ListTile(
@@ -696,9 +679,7 @@ class _PertemuanFormSheetState extends State<_PertemuanFormSheet> {
               const SizedBox(height: 12),
               Text(
                 _formError!,
-                style: textTheme.bodySmall?.copyWith(
-                  color: colorScheme.error,
-                ),
+                style: textTheme.bodySmall?.copyWith(color: colorScheme.error),
               ),
             ],
             const SizedBox(height: 20),
@@ -721,10 +702,7 @@ class _PertemuanFormSheetState extends State<_PertemuanFormSheet> {
 }
 
 class _MahasiswaFormSheet extends StatefulWidget {
-  const _MahasiswaFormSheet({
-    required this.idMatkul,
-    this.existing,
-  });
+  const _MahasiswaFormSheet({required this.idMatkul, this.existing});
 
   final int idMatkul;
   final Mahasiswa? existing;
@@ -746,8 +724,9 @@ class _MahasiswaFormSheetState extends State<_MahasiswaFormSheet> {
   void initState() {
     super.initState();
     _nimController = TextEditingController(text: widget.existing?.nim ?? '');
-    _namaController =
-        TextEditingController(text: widget.existing?.namaLengkap ?? '');
+    _namaController = TextEditingController(
+      text: widget.existing?.namaLengkap ?? '',
+    );
   }
 
   @override

@@ -17,10 +17,12 @@ class PdfHelper {
     required List<RekapAbsensi> rekapList,
   }) async {
     final doc = pw.Document();
-    final totalPertemuan =
-        rekapList.isEmpty ? 0 : rekapList.first.totalPertemuan;
+    final totalPertemuan = rekapList.isEmpty
+        ? 0
+        : rekapList.first.totalPertemuan;
     final jumlahKurang75 = rekapList.where((r) => r.isBelowThreshold).length;
-    final tanggalCetak = DateFormat('dd MMM yyyy, HH:mm').format(DateTime.now());
+    final tanggalCetak = DateFormat('dd MMM yyyy, HH:mm')
+        .format(DateTime.now());
 
     doc.addPage(
       pw.MultiPage(
@@ -31,10 +33,7 @@ class PdfHelper {
           children: [
             pw.Text(
               'REKAPITULASI KEHADIRAN MAHASISWA',
-              style: pw.TextStyle(
-                fontSize: 15,
-                fontWeight: pw.FontWeight.bold,
-              ),
+              style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold),
             ),
             pw.SizedBox(height: 6),
             pw.Row(
@@ -161,9 +160,7 @@ class PdfHelper {
     final pctColor = isLow ? PdfColors.red700 : PdfColors.black;
 
     return pw.TableRow(
-      decoration: isLow
-          ? const pw.BoxDecoration(color: PdfColors.red50)
-          : null,
+      decoration: isLow ? const pw.BoxDecoration(color: PdfColors.red50) : null,
       children: [
         _dataCell('$no', align: pw.TextAlign.center),
         _dataCell(item.nim, align: pw.TextAlign.center),
@@ -207,8 +204,10 @@ class PdfHelper {
     required MataKuliah mataKuliah,
     required List<RekapAbsensi> rekapList,
   }) async {
-    final safeKode = mataKuliah.kodeKelas
-        .replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+    final safeKode = mataKuliah.kodeKelas.replaceAll(
+      RegExp(r'[^a-zA-Z0-9_-]'),
+      '_',
+    );
     final bytes = await buildRekapPdfBytes(
       mataKuliah: mataKuliah,
       rekapList: rekapList,

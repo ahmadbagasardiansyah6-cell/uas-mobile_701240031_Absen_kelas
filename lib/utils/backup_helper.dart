@@ -44,8 +44,22 @@ class BackupHelper {
   BackupHelper._();
 
   static const List<int> _sqliteMagicHeader = [
-    0x53, 0x51, 0x4C, 0x69, 0x74, 0x65, 0x20, 0x66,
-    0x6F, 0x72, 0x6D, 0x61, 0x74, 0x20, 0x33, 0x00,
+    0x53,
+    0x51,
+    0x4C,
+    0x69,
+    0x74,
+    0x65,
+    0x20,
+    0x66,
+    0x6F,
+    0x72,
+    0x6D,
+    0x61,
+    0x74,
+    0x20,
+    0x33,
+    0x00,
   ];
 
   static Future<DatabaseFileInfo> getDatabaseInfo() async {
@@ -117,8 +131,7 @@ class BackupHelper {
       if (!_isValidSqliteFile(bytes)) {
         return const BackupResult(
           success: false,
-          message:
-              'File yang dipilih bukan database SQLite (.db) yang valid.',
+          message: 'File yang dipilih bukan database SQLite (.db) yang valid.',
         );
       }
 

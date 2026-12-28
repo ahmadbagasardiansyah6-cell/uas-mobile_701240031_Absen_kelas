@@ -7,10 +7,7 @@ import '../models/pertemuan_model.dart';
 
 /// Model gabungan untuk menampilkan baris absensi mahasiswa beserta datanya.
 class AbsensiItem {
-  const AbsensiItem({
-    required this.mahasiswa,
-    required this.detail,
-  });
+  const AbsensiItem({required this.mahasiswa, required this.detail});
 
   final Mahasiswa mahasiswa;
   final DetailAbsensi detail;
@@ -21,10 +18,7 @@ class AbsensiItem {
   String? get keterangan => detail.keterangan;
   bool get hasKeterangan => keterangan != null && keterangan!.trim().isNotEmpty;
 
-  AbsensiItem copyWith({
-    Mahasiswa? mahasiswa,
-    DetailAbsensi? detail,
-  }) {
+  AbsensiItem copyWith({Mahasiswa? mahasiswa, DetailAbsensi? detail}) {
     return AbsensiItem(
       mahasiswa: mahasiswa ?? this.mahasiswa,
       detail: detail ?? this.detail,
@@ -34,7 +28,7 @@ class AbsensiItem {
 
 class AbsensiProvider extends ChangeNotifier {
   AbsensiProvider({DatabaseHelper? dbHelper})
-      : _dbHelper = dbHelper ?? DatabaseHelper.instance;
+    : _dbHelper = dbHelper ?? DatabaseHelper.instance;
 
   final DatabaseHelper _dbHelper;
 
@@ -171,8 +165,9 @@ class AbsensiProvider extends ChangeNotifier {
     final index = _items.indexWhere((item) => item.nim == nim);
     if (index == -1) return false;
 
-    final normalized =
-        (keterangan == null || keterangan.trim().isEmpty) ? null : keterangan.trim();
+    final normalized = (keterangan == null || keterangan.trim().isEmpty)
+        ? null
+        : keterangan.trim();
     final previous = _items[index];
 
     _items = List<AbsensiItem>.from(_items);
@@ -211,9 +206,7 @@ class AbsensiProvider extends ChangeNotifier {
   }
 
   /// Memperbarui metadata pertemuan (mis. tanggal atau catatan materi).
-  Future<bool> updatePertemuanInfo({
-    required Pertemuan pertemuan,
-  }) async {
+  Future<bool> updatePertemuanInfo({required Pertemuan pertemuan}) async {
     try {
       await _dbHelper.updatePertemuan(pertemuan);
       if (_activePertemuanId == pertemuan.idPertemuan) {

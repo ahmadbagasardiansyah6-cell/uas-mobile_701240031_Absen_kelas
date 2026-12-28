@@ -63,10 +63,7 @@ class CsvHelper {
       return const CsvImportResult(mahasiswa: []);
     }
 
-    final decoder = Csv(
-      autoDetect: true,
-      skipEmptyLines: true,
-    );
+    final decoder = Csv(autoDetect: true, skipEmptyLines: true);
     final rows = decoder.decode(sanitized);
 
     final result = <Mahasiswa>[];
@@ -99,19 +96,10 @@ class CsvHelper {
       }
 
       seenNims.add(nim);
-      result.add(
-        Mahasiswa(
-          nim: nim,
-          idMatkul: idMatkul,
-          namaLengkap: nama,
-        ),
-      );
+      result.add(Mahasiswa(nim: nim, idMatkul: idMatkul, namaLengkap: nama));
     }
 
-    return CsvImportResult(
-      mahasiswa: result,
-      skippedRows: skipped,
-    );
+    return CsvImportResult(mahasiswa: result, skippedRows: skipped);
   }
 
   static bool _isHeaderRow(String col1, String col2) {
@@ -126,7 +114,17 @@ class CsvHelper {
     required List<RekapAbsensi> rekapList,
   }) {
     final rows = <List<dynamic>>[
-      ['No', 'NIM', 'Nama Lengkap', 'Total Pertemuan', 'H', 'I', 'S', 'A', 'Persentase (%)'],
+      [
+        'No',
+        'NIM',
+        'Nama Lengkap',
+        'Total Pertemuan',
+        'H',
+        'I',
+        'S',
+        'A',
+        'Persentase (%)',
+      ],
       for (var i = 0; i < rekapList.length; i++)
         [
           i + 1,
@@ -158,8 +156,10 @@ class CsvHelper {
     // Tambahkan BOM UTF-8 agar karakter rapi saat dibuka di Excel.
     final bytes = Uint8List.fromList(utf8.encode('\uFEFF$csvString'));
     final timestamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
-    final safeKode = mataKuliah.kodeKelas
-        .replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+    final safeKode = mataKuliah.kodeKelas.replaceAll(
+      RegExp(r'[^a-zA-Z0-9_-]'),
+      '_',
+    );
     final fileName = 'rekap_${safeKode}_$timestamp.csv';
 
     return FilePicker.saveFile(

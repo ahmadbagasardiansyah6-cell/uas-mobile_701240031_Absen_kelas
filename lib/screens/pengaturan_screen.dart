@@ -109,9 +109,7 @@ class _PengaturanScreenState extends State<PengaturanScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Pengaturan'),
-      ),
+      appBar: AppBar(title: const Text('Pengaturan')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -227,7 +225,9 @@ class _PengaturanScreenState extends State<PengaturanScreen> {
                 ListTile(
                   leading: Icon(Icons.school_outlined),
                   title: Text('absen_kelas'),
-                  subtitle: Text('Versi 1.0.0 • 100% Offline (Flutter + SQLite)'),
+                  subtitle: Text(
+                    'Versi 1.0.0 • 100% Offline (Flutter + SQLite)',
+                  ),
                 ),
                 Divider(height: 1),
                 ListTile(

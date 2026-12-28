@@ -35,7 +35,9 @@ class DatabaseHelper {
   }
 
   void _ensureDatabaseFactory() {
-    if (!kIsWeb && (Platform.isWindows || Platform.isLinux) && !_ffiInitialized) {
+    if (!kIsWeb &&
+        (Platform.isWindows || Platform.isLinux) &&
+        !_ffiInitialized) {
       sqfliteFfiInit();
       databaseFactory = databaseFactoryFfi;
       _ffiInitialized = true;
@@ -226,10 +228,7 @@ class DatabaseHelper {
     return Mahasiswa.fromMap(maps.first);
   }
 
-  Future<int> updateMahasiswa(
-    Mahasiswa mahasiswa, {
-    String? oldNim,
-  }) async {
+  Future<int> updateMahasiswa(Mahasiswa mahasiswa, {String? oldNim}) async {
     final db = await database;
     return db.update(
       tableMahasiswa,
@@ -324,12 +323,13 @@ class DatabaseHelper {
   }) async {
     final db = await database;
     return db.transaction((txn) async {
-      final resolvedPertemuanKe = pertemuanKe ??
+      final resolvedPertemuanKe =
+          pertemuanKe ??
           (((await txn.rawQuery(
-                'SELECT COALESCE(MAX(pertemuan_ke), 0) + 1 AS next_ke FROM $tablePertemuan WHERE id_matkul = ?',
-                [idMatkul],
-              ))
-                  .first['next_ke'] as int?) ??
+                    'SELECT COALESCE(MAX(pertemuan_ke), 0) + 1 AS next_ke FROM $tablePertemuan WHERE id_matkul = ?',
+                    [idMatkul],
+                  )).first['next_ke']
+                  as int?) ??
               1);
 
       final pertemuan = Pertemuan(
@@ -430,10 +430,7 @@ class DatabaseHelper {
     final db = await database;
     return db.update(
       tableDetailAbsensi,
-      {
-        'status': status,
-        'keterangan': keterangan,
-      },
+      {'status': status, 'keterangan': keterangan},
       where: 'id_pertemuan = ? AND nim = ?',
       whereArgs: [idPertemuan, nim],
     );
@@ -453,7 +450,8 @@ class DatabaseHelper {
   /// Mengambil rekap kehadiran otomatis seluruh mahasiswa pada satu mata kuliah.
   Future<List<Map<String, dynamic>>> getRekapByMatkul(int idMatkul) async {
     final db = await database;
-    return db.rawQuery('''
+    return db.rawQuery(
+      '''
       SELECT
         m.nim,
         m.nama_lengkap,
@@ -472,6 +470,8 @@ class DatabaseHelper {
       WHERE m.id_matkul = ?
       GROUP BY m.nim, m.nama_lengkap
       ORDER BY m.nim ASC
-    ''', [idMatkul]);
+    ''',
+      [idMatkul],
+    );
   }
 }

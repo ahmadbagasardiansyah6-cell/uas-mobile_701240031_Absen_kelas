@@ -107,9 +107,7 @@ class _RekapScreenState extends State<RekapScreen> {
       );
       if (!mounted || savedUri == null) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Rekap CSV berhasil disimpan.'),
-        ),
+        const SnackBar(content: Text('Rekap CSV berhasil disimpan.')),
       );
     } catch (e) {
       if (!mounted) return;
@@ -148,16 +146,17 @@ class _RekapScreenState extends State<RekapScreen> {
             return const EmptyStateWidget(
               icon: Icons.bar_chart_outlined,
               title: 'Belum Ada Kelas',
-              description:
-                  'Tambahkan mata kuliah dan isi absensi terlebih dahulu untuk melihat rekap kehadiran otomatis.',
+              description: 'Tambahkan mata kuliah dan isi absensi terlebih dahulu untuk melihat rekap kehadiran otomatis.',
             );
           }
 
           final selectedKelas = _getSelectedMataKuliah(kelasList);
-          final totalPertemuan =
-              _rekapList.isEmpty ? 0 : _rekapList.first.totalPertemuan;
-          final lowAttendanceCount =
-              _rekapList.where((r) => r.isBelowThreshold).length;
+          final totalPertemuan = _rekapList.isEmpty
+              ? 0
+              : _rekapList.first.totalPertemuan;
+          final lowAttendanceCount = _rekapList
+              .where((r) => r.isBelowThreshold)
+              .length;
 
           return Column(
             children: [
@@ -198,24 +197,32 @@ class _RekapScreenState extends State<RekapScreen> {
                       children: [
                         Expanded(
                           child: OutlinedButton.icon(
-                            onPressed: selectedKelas == null ||
+                            onPressed:
+                                selectedKelas == null ||
                                     _rekapList.isEmpty ||
                                     _isExporting
                                 ? null
                                 : () => _exportCsv(selectedKelas),
-                            icon: const Icon(Icons.table_view_outlined, size: 18),
+                            icon: const Icon(
+                              Icons.table_view_outlined,
+                              size: 18,
+                            ),
                             label: const Text('Export CSV'),
                           ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: FilledButton.icon(
-                            onPressed: selectedKelas == null ||
+                            onPressed:
+                                selectedKelas == null ||
                                     _rekapList.isEmpty ||
                                     _isExporting
                                 ? null
                                 : () => _exportPdf(selectedKelas),
-                            icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                            icon: const Icon(
+                              Icons.picture_as_pdf_outlined,
+                              size: 18,
+                            ),
                             label: const Text('Export PDF'),
                           ),
                         ),
@@ -224,18 +231,27 @@ class _RekapScreenState extends State<RekapScreen> {
                   ],
                 ),
               ),
-              if (selectedKelas != null && !_isLoadingRekap && _rekapList.isNotEmpty)
+              if (selectedKelas != null &&
+                  !_isLoadingRekap &&
+                  _rekapList.isNotEmpty)
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: colorScheme.surfaceContainerLow,
                     border: Border(
                       top: BorderSide(
-                        color: colorScheme.outlineVariant.withValues(alpha: 0.6),
+                        color: colorScheme.outlineVariant.withValues(
+                          alpha: 0.6,
+                        ),
                       ),
                       bottom: BorderSide(
-                        color: colorScheme.outlineVariant.withValues(alpha: 0.6),
+                        color: colorScheme.outlineVariant.withValues(
+                          alpha: 0.6,
+                        ),
                       ),
                     ),
                   ),
@@ -291,8 +307,7 @@ class _RekapScreenState extends State<RekapScreen> {
       return const EmptyStateWidget(
         icon: Icons.touch_app_outlined,
         title: 'Pilih Mata Kuliah',
-        description:
-            'Pilih mata kuliah pada dropdown di atas untuk menampilkan rekap kehadiran otomatis.',
+        description: 'Pilih mata kuliah pada dropdown di atas untuk menampilkan rekap kehadiran otomatis.',
       );
     }
 
@@ -320,8 +335,7 @@ class _RekapScreenState extends State<RekapScreen> {
       return const EmptyStateWidget(
         icon: Icons.groups_outlined,
         title: 'Belum Ada Mahasiswa',
-        description:
-            'Tambahkan mahasiswa ke mata kuliah ini agar rekap kehadiran dapat dihitung.',
+        description: 'Tambahkan mahasiswa ke mata kuliah ini agar rekap kehadiran dapat dihitung.',
       );
     }
 
@@ -348,9 +362,7 @@ class _RekapScreenState extends State<RekapScreen> {
               width: isLow ? 1.4 : 1,
             ),
           ),
-          color: isLow
-              ? _colorAlpa.withValues(alpha: 0.05)
-              : null,
+          color: isLow ? _colorAlpa.withValues(alpha: 0.05) : null,
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(
@@ -423,18 +435,26 @@ class _RekapScreenState extends State<RekapScreen> {
                     value: (item.persentase / 100.0).clamp(0.0, 1.0),
                     minHeight: 6,
                     color: accentColor,
-                    backgroundColor:
-                        colorScheme.surfaceContainerHighest.withValues(alpha: 0.7),
+                    backgroundColor: colorScheme.surfaceContainerHighest
+                        .withValues(alpha: 0.7),
                   ),
                 ),
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    _CountPill(label: 'H', value: item.hadir, color: _colorHadir),
+                    _CountPill(
+                      label: 'H',
+                      value: item.hadir,
+                      color: _colorHadir,
+                    ),
                     const SizedBox(width: 8),
                     _CountPill(label: 'I', value: item.izin, color: _colorIzin),
                     const SizedBox(width: 8),
-                    _CountPill(label: 'S', value: item.sakit, color: _colorSakit),
+                    _CountPill(
+                      label: 'S',
+                      value: item.sakit,
+                      color: _colorSakit,
+                    ),
                     const SizedBox(width: 8),
                     _CountPill(label: 'A', value: item.alpa, color: _colorAlpa),
                   ],

@@ -64,7 +64,7 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
     );
 
     if (result == null || !mounted) return;
-    final provider = context.read<AbsensiProvider>(); 
+    final provider = context.read<AbsensiProvider>();
     final ok = await provider.updateKeterangan(
       nim: item.nim,
       keterangan: result,
@@ -131,8 +131,7 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
             return const EmptyStateWidget(
               icon: Icons.groups_outlined,
               title: 'Belum Ada Mahasiswa di Kelas',
-              description:
-                  'Tambahkan mahasiswa di tab Mahasiswa terlebih dahulu agar dapat mengisi absensi pada pertemuan ini.',
+              description: 'Tambahkan mahasiswa di tab Mahasiswa terlebih dahulu agar dapat mengisi absensi pada pertemuan ini.',
             );
           }
 
@@ -141,8 +140,10 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
               // Strip ringkasan live H/I/S/A + indikator auto-save.
               Container(
                 width: double.infinity,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: colorScheme.surfaceContainerLow,
                   border: Border(
@@ -196,8 +197,8 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
                           provider.isSaving
                               ? 'Menyimpan...'
                               : provider.lastSavedAt == null
-                                  ? 'Auto-save aktif — ketuk H/I/S/A untuk mengubah'
-                                  : 'Tersimpan otomatis ke SQLite',
+                              ? 'Auto-save aktif — ketuk H/I/S/A untuk mengubah'
+                              : 'Tersimpan otomatis ke SQLite',
                           style: textTheme.labelSmall?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                           ),
@@ -220,8 +221,9 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                         side: BorderSide(
-                          color:
-                              colorScheme.outlineVariant.withValues(alpha: 0.6),
+                          color: colorScheme.outlineVariant.withValues(
+                            alpha: 0.6,
+                          ),
                         ),
                       ),
                       child: Padding(
@@ -283,8 +285,10 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
                             ),
                             if (item.hasKeterangan) ...[
                               Padding(
-                                padding:
-                                    const EdgeInsets.only(left: 24, top: 2),
+                                padding: const EdgeInsets.only(
+                                  left: 24,
+                                  top: 2,
+                                ),
                                 child: Text(
                                   'Catatan: ${item.keterangan!}',
                                   style: textTheme.bodySmall?.copyWith(
@@ -304,7 +308,8 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
                                       label: 'H',
                                       tooltip: 'Hadir',
                                       color: _colorHadir,
-                                      selected: item.status ==
+                                      selected:
+                                          item.status ==
                                           DetailAbsensi.statusHadir,
                                       onTap: () => _onTapStatus(
                                         item,
@@ -318,7 +323,8 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
                                       label: 'I',
                                       tooltip: 'Izin',
                                       color: _colorIzin,
-                                      selected: item.status ==
+                                      selected:
+                                          item.status ==
                                           DetailAbsensi.statusIzin,
                                       onTap: () => _onTapStatus(
                                         item,
@@ -332,7 +338,8 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
                                       label: 'S',
                                       tooltip: 'Sakit',
                                       color: _colorSakit,
-                                      selected: item.status ==
+                                      selected:
+                                          item.status ==
                                           DetailAbsensi.statusSakit,
                                       onTap: () => _onTapStatus(
                                         item,
@@ -346,7 +353,8 @@ class _AbsensiScreenState extends State<AbsensiScreen> {
                                       label: 'A',
                                       tooltip: 'Alpa',
                                       color: _colorAlpa,
-                                      selected: item.status ==
+                                      selected:
+                                          item.status ==
                                           DetailAbsensi.statusAlpa,
                                       onTap: () => _onTapStatus(
                                         item,
@@ -413,9 +421,8 @@ class _KeteranganDialogState extends State<_KeteranganDialog> {
         children: [
           Text(
             'NIM: ${item.nim} • Status: ${item.status}',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 12),
           TextField(
